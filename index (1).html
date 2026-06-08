@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Mobile - UAS</title>
+    <!-- Google Fonts untuk font yang lebih modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LEVEL 3: SPLASH SCREEN (Animasi Premium) -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-content">
+            <div class="logo-box">SC</div>
+            <h1>Smart Campus</h1>
+            <p class="splash-sub">Academic Mission Center</p>
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <!-- LEVEL 3: LOGIN PAGE (Desain Glassmorphism) -->
+    <div id="login-page" class="screen">
+        <div class="login-container">
+            <div class="login-brand">
+                <div class="logo-box-small">SC</div>
+                <h2>Sign In</h2>
+                <p>Portal Akademik Smart Campus</p>
+            </div>
+            <div class="input-group">
+                <div class="input-field">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="nim" placeholder="NIM" value="242302017">
+                </div>
+                <div class="input-field">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="pass" placeholder="Password" value="••••••••">
+                </div>
+            </div>
+            <button class="btn-main" onclick="navigateTo('app-shell')">MASUK PORTAL</button>
+        </div>
+    </div>
+
+    <!-- MAIN APP SHELL -->
+    <div id="app-shell" class="screen">
+        <header class="app-header">
+            <div class="header-text">
+                <span>Selamat datang,</span>
+                <h3 id="display-name">Muhammad Zaki</h3>
+            </div>
+            <div class="header-avatar" onclick="changePage('profil')">
+                <img src="lion.jpeg" alt="Avatar" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=Yauhana'">
+            </div>
+        </header>
+
+        <main class="app-content">
+            <!-- LEVEL 4: DASHBOARD PAGE -->
+            <section id="page-dashboard" class="page active">
+                <div class="info-card">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <span class="badge-today">Hari Ini</span>
+                        <h3 id="day-now">Loading...</h3>
+                        <p id="date-now">Memuat tanggal...</p>
+                    </div>
+                </div>
+
+                <!-- Live Widget Placeholder (Untuk Level 7 API) -->
+                <div class="widget-quote">
+                    <p id="quote-text">"Pendidikan adalah senjata paling mematikan di dunia, karena dengan itu Anda bisa mengubah dunia."</p>
+                    <span id="quote-author">— Nelson Mandela</span>
+                </div>
+
+                <h4 class="section-title">Akses Cepat Misi</h4>
+                <div class="quick-grid">
+                    <div class="grid-box" onclick="changePage('jadwal')">
+                        <div class="box-icon">📅</div>
+                        <div class="box-text">
+                            <h5>Jadwal</h5>
+                            <span>Cek Ruangan</span>
+                        </div>
+                    </div>
+                    <div class="grid-box" onclick="changePage('tugas')">
+                        <div class="box-icon">📝</div>
+                        <div class="box-text">
+                            <h5>Misi Tugas</h5>
+                            <span>Klaim Badge</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEVEL 5: SMART SCHEDULE PAGE -->
+            <section id="page-jadwal" class="page">
+                <h3 class="page-title">Jadwal Kuliah</h3>
+                <p class="page-subtitle">Sistem otomatis mendeteksi dan memberi highlight jadwal hari ini.</p>
+                <div id="schedule-list" class="schedule-container">
+                    <!-- Data jadwal akan dirender otomatis via JS -->
+                </div>
+            </section>
+
+            <!-- LEVEL 6: ACADEMIC MISSION PAGE -->
+            <section id="page-tugas" class="page">
+                <h3 class="page-title">Misi Akademik</h3>
+                <div class="placeholder-msg">
+                    <div class="placeholder-icon">🎯</div>
+                    <h4>Mission Board Locked</h4>
+                    <p>Sistem manajemen tantangan berbasis LocalStorage/API siap diintegrasikan pada pengerjaan Level 6.</p>
+                </div>
+            </section>
+
+            <!-- LEVEL 10: SHOWCASE DEVELOPER PROFILE -->
+            <section id="page-profil" class="page">
+                <div class="profile-layout">
+                    <div class="profile-header-card">
+                        <div class="photo-frame">
+                            <img src="lion.jpeg" alt="Foto Profil" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Yauhana'">
+                        </div>
+                        <h4>Muhammad Zaki</h4>
+                        <span>NIM: 242302017</span>
+                    </div>
+                    
+                    <div class="bio-card">
+                        <h5 class="bio-section-title">Informasi Akademik</h5>
+                        <div class="bio-row">
+                            <span class="label">Jurusan</span>
+                            <span class="value">Komputerisasi Akuntansi</span>
+                        </div>
+                        <div class="bio-row">
+                            <span class="label">Mata Kuliah</span>
+                            <span class="value">Pemrograman Web Mobile</span>
+                        </div>
+                        <div class="bio-row">
+                            <span class="label">Dosen</span>
+                            <span class="value">Iin, M.Kom</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-logout" onclick="navigateTo('login-page')">KELUAR SISTEM</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- LEVEL 3 & 4: BOTTOM NAVIGATION -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="changePage('dashboard')">
+                <span class="nav-icon">🏠</span>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="changePage('jadwal')">
+                <span class="nav-icon">📅</span>
+                <span>Jadwal</span>
+            </div>
+            <div class="nav-item" onclick="changePage('tugas')">
+                <span class="nav-icon">📝</span>
+                <span>Tugas</span>
+            </div>
+            <div class="nav-item" onclick="changePage('profil')">
+                <span class="nav-icon">👤</span>
+                <span>Profil</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
